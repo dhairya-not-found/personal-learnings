@@ -1,0 +1,41 @@
+# Nov 24 to 30: prep checklist
+
+**Goal:** start P1-7 (Performance coach, AL-645) on **Monday Nov 30** with nothing left to set up.
+
+## Tue, Nov 24 (Jill is available today only)
+
+Get everything that needs Jill done today.
+
+- [ ] Get access to **Tin**.
+- [ ] Get access to the **tool registry**.
+- [ ] Ask Jill: **which test company should I use for P1-7?** It needs performance data (journals, training).
+- [ ] Ask Jill: **who do I go to while you're out?** (Isaac for Tin and the registry? Antonio for the test company and the expert?)
+
+## Wed, Nov 25 (on my own)
+
+- [ ] Read the P1-7 ticket, [AL-645](https://paylocity.atlassian.net/browse/AL-645).
+- [ ] Read the **Agent 25** proposal page on Confluence (the design for P1-7).
+- [ ] Read `spikes.md` in PR #70, mainly the ground rules and the write-up template.
+- [ ] In the registry, find the Performance tool (journals) and the Training tools.
+- [ ] Try one journal read and one training read on the test company.
+- [ ] Create `docs/AgentBuilder/mvp/spikes/P1-7.md` from the template.
+- [ ] Write down questions for the Performance expert:
+  - What counts as a "performance concern"?
+  - Is PIP status real data or a placeholder?
+  - Who should get the tasks?
+- [ ] Ask Antonio whether a Performance expert is booked for the week of Nov 30.
+
+## Thu, Nov 26 to Sun, Nov 29
+
+Thanksgiving, no work.
+
+## Ready check for Mon, Nov 30
+
+- [ ] I know what P1-7 is asking for.
+- [ ] I have Tin and registry access.
+- [ ] I have a test company.
+- [ ] I've tried at least one journal read and one training read.
+- [ ] My write-up file exists and my expert questions are ready.
+- [ ] I know when I'm meeting the expert, or I know there isn't one yet.
+
+**If something blocks me:** go to the backup person Jill named and don't wait for Jill to come back.

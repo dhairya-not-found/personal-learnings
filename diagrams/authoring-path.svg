@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="670" viewBox="0 0 1160 670">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="580" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#172b4d">Authoring path: from chat to a saved draft</text>
+<line x1="120" y1="60" x2="120" y2="640" stroke="#97a0af" stroke-dasharray="5,5"/>
+<rect x="45" y="42" width="150" height="34" rx="6" fill="#deebff" stroke="#0747a6"/>
+<text x="120" y="64" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0747a6">You</text>
+<line x1="350" y1="60" x2="350" y2="640" stroke="#97a0af" stroke-dasharray="5,5"/>
+<rect x="275" y="42" width="150" height="34" rx="6" fill="#deebff" stroke="#0747a6"/>
+<text x="350" y="64" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0747a6">Agent API</text>
+<line x1="580" y1="60" x2="580" y2="640" stroke="#97a0af" stroke-dasharray="5,5"/>
+<rect x="505" y="42" width="150" height="34" rx="6" fill="#deebff" stroke="#0747a6"/>
+<text x="580" y="64" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0747a6">AI model</text>
+<line x1="810" y1="60" x2="810" y2="640" stroke="#97a0af" stroke-dasharray="5,5"/>
+<rect x="735" y="42" width="150" height="34" rx="6" fill="#deebff" stroke="#0747a6"/>
+<text x="810" y="64" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0747a6">Compiler</text>
+<line x1="1040" y1="60" x2="1040" y2="640" stroke="#97a0af" stroke-dasharray="5,5"/>
+<rect x="965" y="42" width="150" height="34" rx="6" fill="#deebff" stroke="#0747a6"/>
+<text x="1040" y="64" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0747a6">Postgres</text>
+<line x1="120" y1="110" x2="350" y2="110" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="235" y="102" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d"><tspan font-weight="700" fill="#0747a6">(1) </tspan>type a message (chat, SSE)</text>
+<line x1="350" y1="162" x2="580" y2="162" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="465" y="154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d"><tspan font-weight="700" fill="#0747a6">(2) </tspan>history + tools</text>
+<line x1="580" y1="214" x2="350" y2="214" stroke="#222" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#a)"/>
+<text x="465" y="206" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d"><tspan font-weight="700" fill="#0747a6">(3) </tspan>tool call: draft_agent_script</text>
+<line x1="350" y1="266" x2="810" y2="266" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="580" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d"><tspan font-weight="700" fill="#0747a6">(4) </tspan>compile + validate</text>
+<line x1="810" y1="318" x2="350" y2="318" stroke="#222" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#a)"/>
+<text x="580" y="310" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d">ok, or errors + fixes</text>
+<line x1="350" y1="370" x2="1040" y2="370" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="695" y="362" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d"><tspan font-weight="700" fill="#0747a6">(5) </tspan>save draft (even with errors)</text>
+<line x1="350" y1="422" x2="580" y2="422" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="465" y="414" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d"><tspan font-weight="700" fill="#0747a6">(6) </tspan>tool result</text>
+<rect x="297.2" y="456" width="565.6" height="34" rx="4" fill="#fff8c5" stroke="#d4a72c"/>
+<text x="580" y="477" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3b2f00">(7) if errors, the model calls edit_agent_script and steps 4 to 6 repeat</text>
+<line x1="580" y1="526" x2="350" y2="526" stroke="#222" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#a)"/>
+<text x="465" y="518" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d"><tspan font-weight="700" fill="#0747a6">(8) </tspan>final text</text>
+<line x1="350" y1="578" x2="120" y2="578" stroke="#222" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#a)"/>
+<text x="235" y="570" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d">reply, streamed</text>
+</svg>

@@ -1,0 +1,5 @@
+store-passwords.md
+.env
+*.pem
+*.key
+personal-learnings-logs/

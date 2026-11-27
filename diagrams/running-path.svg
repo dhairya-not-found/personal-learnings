@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="774" viewBox="0 0 1160 774">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="580" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#172b4d">Running path: one run of a saved agent</text>
+<line x1="120" y1="60" x2="120" y2="744" stroke="#97a0af" stroke-dasharray="5,5"/>
+<rect x="45" y="42" width="150" height="34" rx="6" fill="#deebff" stroke="#0747a6"/>
+<text x="120" y="64" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0747a6">Agent Hub</text>
+<line x1="350" y1="60" x2="350" y2="744" stroke="#97a0af" stroke-dasharray="5,5"/>
+<rect x="275" y="42" width="150" height="34" rx="6" fill="#deebff" stroke="#0747a6"/>
+<text x="350" y="64" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0747a6">Agent Builder API</text>
+<line x1="580" y1="60" x2="580" y2="744" stroke="#97a0af" stroke-dasharray="5,5"/>
+<rect x="505" y="42" width="150" height="34" rx="6" fill="#deebff" stroke="#0747a6"/>
+<text x="580" y="64" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0747a6">WorkflowRunner</text>
+<line x1="810" y1="60" x2="810" y2="744" stroke="#97a0af" stroke-dasharray="5,5"/>
+<rect x="735" y="42" width="150" height="34" rx="6" fill="#deebff" stroke="#0747a6"/>
+<text x="810" y="64" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0747a6">Temporal</text>
+<line x1="1040" y1="60" x2="1040" y2="744" stroke="#97a0af" stroke-dasharray="5,5"/>
+<rect x="965" y="42" width="150" height="34" rx="6" fill="#deebff" stroke="#0747a6"/>
+<text x="1040" y="64" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0747a6">Tin gateway</text>
+<line x1="120" y1="110" x2="350" y2="110" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="235" y="102" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d"><tspan font-weight="700" fill="#0747a6">(1) </tspan>Run now</text>
+<rect x="227.8" y="144" width="244.4" height="34" rx="4" fill="#fff8c5" stroke="#d4a72c"/>
+<text x="350" y="165" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3b2f00">new run id, saved as running</text>
+<line x1="350" y1="214" x2="580" y2="214" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="465" y="206" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d"><tspan font-weight="700" fill="#0747a6">(2) </tspan>POST /runs</text>
+<line x1="580" y1="266" x2="810" y2="266" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="695" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d"><tspan font-weight="700" fill="#0747a6">(3) </tspan>start workflow (id = run id)</text>
+<line x1="580" y1="318" x2="350" y2="318" stroke="#222" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#a)"/>
+<text x="465" y="310" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d">202 accepted</text>
+<line x1="810" y1="370" x2="580" y2="370" stroke="#222" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#a)"/>
+<text x="695" y="362" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d"><tspan font-weight="700" fill="#0747a6">(4) </tspan>work, via task queue</text>
+<rect x="434.1" y="404" width="521.8" height="34" rx="4" fill="#fff8c5" stroke="#d4a72c"/>
+<text x="695" y="425" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3b2f00">(5) phases: read employees, evaluate rules, optional approval, act</text>
+<line x1="580" y1="474" x2="350" y2="474" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="465" y="466" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d"><tspan font-weight="700" fill="#0747a6">(6) </tspan>each step: activity proxy</text>
+<line x1="350" y1="526" x2="1040" y2="526" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="695" y="518" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d">real data request</text>
+<line x1="1040" y1="578" x2="350" y2="578" stroke="#222" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#a)"/>
+<text x="695" y="570" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d">data</text>
+<line x1="350" y1="630" x2="580" y2="630" stroke="#222" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#a)"/>
+<text x="465" y="622" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d">activity result</text>
+<line x1="580" y1="682" x2="350" y2="682" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="465" y="674" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#172b4d"><tspan font-weight="700" fill="#0747a6">(7) </tspan>record_run (final record)</text>
+</svg>

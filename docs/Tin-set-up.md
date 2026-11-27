@@ -142,7 +142,10 @@ In `webplatform.ui/apps/host/`, copy `proxy.conf.tin.override.example.js` to `pr
 
 ### Step 8: Start the UI and turn on live mode
 1. Check out the `poc/ai-labs-bets-ui` branch of `webplatform.ui`.
-2. Start the dev server with your team's `cd` command. I don't have that command, so ask the team.
+2. Start the dev server (keep this terminal open):
+   ```
+   cd /c/Paylocity/webplatform.ui && npm run start:domains:offline --- --d=datascience
+   ```
 3. Open http://localhost:4200 and run this in the browser console:
    ```
    localStorage.setItem("pctyAgentBuilderLive", "true")
@@ -153,7 +156,7 @@ In `webplatform.ui/apps/host/`, copy `proxy.conf.tin.override.example.js` to `pr
 **Restart the dev server** whenever the proxy file changes.
 
 ### Step 9: Ask the agent
-Ask a few test questions. **Each turn is a real, billed AI call** on the AI-Labs-dev AWS account, so keep it small. You can check spend with "Check real Bedrock spend" in the TUI (Agent API tools menu).
+Ask a few test questions. **Each turn is a real, billed AI call** on the AI-Labs-dev AWS account. It is OK to use the agent even though it is billed. You can check spend with "Check real Bedrock spend" in the TUI (Agent API tools menu).
 
 ---
 
@@ -194,4 +197,73 @@ Ask a few test questions. **Each turn is a real, billed AI call** on the AI-Labs
 ## 8. Open items
 - Confirm the daily spend cap with Jill or Scott before using $200.
 - The proxy template in `webplatform.ui` tells devs to forward the token, which produces the 401. Fixing it means changing a file in that repo.
-- The exact dev server start command for the UI is the team's `cd` command, which isn't written down here.
+
+---
+
+## 9. Learnings / Explanation: high-level design
+
+This section explains the big picture of the setup above, for a new dev. No commands here.
+
+### The picture
+
+```
+ ┌──────────┐   1. open page     ┌──────────────────────────┐
+ │  User    │ ─────────────────► │  Front-end (Agent Builder)│
+ │ (browser)│                    │  repo: webplatform.ui     │
+ └──────────┘                    │  dev server @ :4200       │
+                                 └────────────┬─────────────┘
+                                              │ 2. /workflow/v1 calls
+                                              ▼
+                                 ┌──────────────────────────┐
+                                 │ Dev-server proxy         │  (our "API gateway")
+                                 │ proxy.conf.tin.override.js│  drops the Tin token
+                                 └────────────┬─────────────┘
+                                              │ 3. forwards (no token)
+                                              ▼
+                                 ┌──────────────────────────┐
+                                 │ Agent API (the server)   │
+                                 │ ASP.NET Core / .NET      │
+                                 │ Kestrel @ :55274         │
+                                 │ repo: ai-labs-bets       │
+                                 │ mode: AgentScript        │
+                                 └──┬─────────┬──────────┬──┘
+              4. save/load agents   │         │          │ 6. only if a chat turn
+                                    ▼         │ 5. run   │    calls a real data tool
+                       ┌────────────────┐     │ the model│
+                       │ PostgreSQL     │     ▼          ▼
+                       │ Docker @ :5432 │  ┌──────────┐ ┌─────────────────────┐
+                       │ (local)        │  │AWS Bedrock│ │Tin QA gateway       │
+                       └────────────────┘  │(AI model) │ │tingw.qa             │
+                                           └──────────┘ └─────────────────────┘
+                                              ▲
+                          Login token ────────┘ from Tin QA sign-in (tinprovider.qa)
+                          Tool list: mcp-registry.json (a file in the repo, 365 activities)
+```
+
+### The pieces
+
+| Layer | What it is | Technology | Where it runs |
+|---|---|---|---|
+| **User** | A developer using the Agent Builder page | Browser | Your laptop |
+| **Front-end** | The Agent Builder web page. It is on branch `poc/ai-labs-bets-ui`, not main. | `webplatform.ui` repo, Node 18+ dev server (`npm run start:domains:offline`) | `localhost:4200` |
+| **"API gateway"** | The dev server's proxy. It is not a real gateway. It forwards API calls to the local server and removes the Tin token, so the API doesn't reject it with `401 caller_unknown`. | A JS proxy config file, `proxy.conf.tin.override.js` | Inside the dev server |
+| **Server** | The Agent API. It runs the agent, saves agents and calls the AI model. | **ASP.NET Core on .NET**, hosted by **Kestrel**, started with `dotnet run` | `localhost:55274` |
+| **Database** | Stores the agents you build. | **PostgreSQL** in **Docker** (`docker compose`) | `localhost:5432` |
+| **AI model** | Does the thinking. This is the only part that costs money, billed per turn. | **AWS Bedrock** (via the `ai-labs-dev` SSO login) | AWS cloud |
+| **Auth** | Gives the server a login token. The test user's credentials sit in user-secrets. | Tin QA sign-in service (`tinprovider.qa`) | Shared QA |
+| **Data tools** | Real data calls, used only if the model needs them. | Tin QA gateway (`tingw.qa`) | Shared QA |
+| **Tool list** | The catalog of 365 activities the agent can use. | A JSON file, `mcp-registry.json`, in the repo | On disk |
+| **Secrets** | Passwords and keys, kept out of git. | `dotnet user-secrets` | Your machine |
+
+### Typical request flow
+
+1. You open `localhost:4200`. Live mode (`pctyAgentBuilderLive`) makes the page call your local API instead of demo data.
+2. The page sends a request. The proxy removes the Tin token and passes it on.
+3. The Agent API gets a request with no token. It uses `LocalCaller` (your company ID and employee ID) as the caller.
+4. The API loads or saves your agent in local Postgres.
+5. When you ask the agent something, the API sends it to AWS Bedrock. This is the billed part.
+6. If the model needs real data, the API calls the Tin QA gateway, using the login token from `tinprovider.qa`.
+
+### Where Tin fits
+
+Tin is a shared QA copy of the Paylocity app, and you don't install it. We only borrow two things from it: the login token and, sometimes, the data gateway. Everything else runs on your laptop, except Bedrock, which is on AWS.

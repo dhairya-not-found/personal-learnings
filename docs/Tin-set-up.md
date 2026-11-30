@@ -71,10 +71,24 @@ AWS_PROFILE=ai-labs-dev aws configure export-credentials --format process > /dev
 **Done when:** it prints `SSO ok`.
 
 ### Step 2: Postgres (once per machine)
+**Open Docker Desktop first** and wait until the engine is running. Then follow the commands below, one at a time.
+
+Go to the folder:
 ```
 cd ai-labs-bets/localhost-docker-postgres
-cp .env.example .env              # then set POSTGRES_PASSWORD in .env
+```
+Create your `.env` file:
+```
+cp .env.example .env
+```
+Open `.env` and set `POSTGRES_PASSWORD`.
+
+Start Postgres:
+```
 POSTGRES_PORT=5432 docker compose --env-file .env up --wait --build
+```
+Check it is running:
+```
 docker ps
 ```
 **Why:** Agent Builder saves agents in a local database.
@@ -99,27 +113,48 @@ dotnet user-secrets list --project $P | sed 's/ = .*/ = <hidden>/'
 Check that all six names are there. A missing one gives "Missing required configuration: Mcp:Idp:...".
 
 ### Step 4: Build (with the API stopped)
+Run these from the `ai-labs-bets` folder, one at a time.
+
+**4a. Check the API is not running:**
 ```
-netstat -ano | grep :55274        # must print nothing
+netstat -ano | grep :55274
+```
+It must print **nothing**. If it prints a line, the API is still running. Stop it first (Ctrl+C in its window), then run the check again.
+
+**4b. Build:**
+```
 dotnet build Api/AiLabsBetsApi.AgentApi.Cli
 ```
+**Done when:** the build ends with `Build succeeded`.
+
 **Why stop it first:** a running API locks the files, and the build fails.
 
 ### Step 5: Set LocalCaller to yourself (once per machine)
-Get your IDs from a token:
+Run these from the `ai-labs-bets` folder, one at a time.
+
+**5a. Get your company ID and employee ID from a token:**
 ```
-dotnet run --project Api/AiLabsBetsApi.AgentApi.Cli --no-build -- --print-token | tail -1 \
- | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const c=JSON.parse(Buffer.from(s.trim().split(".")[1],"base64url"));console.log(c.pcty_co,c.pcty_id)})'
+dotnet run --project Api/AiLabsBetsApi.AgentApi.Cli --no-build -- --print-token | tail -1 | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const c=JSON.parse(Buffer.from(s.trim().split(".")[1],"base64url"));console.log(c.pcty_co,c.pcty_id)})'
 ```
-Then save them:
+It prints two values. The first is `pcty_co` (company ID) and the second is `pcty_id` (employee ID). Note both down.
+
+**5b. Save the company ID.** Replace `<pcty_co>` with the first value:
 ```
 dotnet user-secrets set "AgentBuilder:Persistence:LocalCaller:CompanyId" "<pcty_co>" --project Api/AiLabsBetsApi
+```
+
+**5c. Save the employee ID.** Replace `<pcty_id>` with the second value:
+```
 dotnet user-secrets set "AgentBuilder:Persistence:LocalCaller:EmployeeId" "<pcty_id>" --project Api/AiLabsBetsApi
 ```
+
 **Why:** the local API can't read a Tin token, so it needs to know who "you" are. It uses this value for requests that arrive without a token (see problem 6).
-**Done when:** the first command prints two values. If it prints a token, your machine can reach Tin's sign-in service.
+**Done when:** 5a prints two values. If it prints a token or an error instead, your machine can't reach Tin's sign-in service, so check step 3.
 
 ### Step 6: Start the API (keep this terminal open)
+Run this from the `ai-labs-bets` folder.
+
+**6a. Start the API.** Copy the whole block below and paste it as one command:
 ```
 AgentBuilder__Implementation=AgentScript \
 AgentApi__SpendGate__DailyCapUsd=200 \
@@ -127,7 +162,16 @@ AgentApi__MaxToolCallIterations=80 \
 Mcp__Registry__ArtifactPath=Features/McpPoc/Registry/DeployArtifact/mcp-registry.json \
 dotnet run --project Api/AiLabsBetsApi --launch-profile Kestrel --no-build
 ```
-**What each line does:**
+
+**6b. Wait about 20 seconds** and watch the log. Do not close this terminal. The API stops if you do.
+
+**6c. (Optional) Check it is up.** Open a **second** terminal and run:
+```
+curl -s -o /dev/null -w "%{http_code}" http://localhost:55274/
+```
+It prints `404`. That is normal. It means the server is running.
+
+**What each line of 6a does:**
 - `AgentBuilder__Implementation=AgentScript`: the mode the front-end needs. **Why not Prototype:** it is the TUI default and doesn't work with the Agent Builder agent.
 - `DailyCapUsd=200`: the most the server may spend on AI calls per day. This is a safety limit, not a charge. The default is $50. Use the value your team lead gives you.
 - `MaxToolCallIterations=80`: lets one long turn make many tool calls.

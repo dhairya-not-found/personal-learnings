@@ -1,5 +1,7 @@
 # Agent Builder, AgentScript and the Agent API, explained two ways
 
+**Confluence page:** [Agent Builder Architecture Guide: Agent API, AgentScript and the Temporal Runner](https://paylocity.atlassian.net/wiki/spaces/AL/pages/edit-v2/4258529598?draftShareId=18c1edb1-aff2-4836-a21f-248a235ca7fa)
+
 > **Scope** - the `ai-labs-bets` backend only: the **Agent API** (the chat server), **Agent Builder** (the feature that lets a chat assistant create agents) and **AgentScript** (one of three ways Agent Builder writes an agent). It does not cover the front-end (`webplatform.ui`, branch `poc/ai-labs-bets-ui`), the Temporal WorkflowRunner, or the MCP tool catalog beyond how it is loaded.
 > **As of** - `main` at commit `4fc7747` (2026-11-25), working tree clean apart from an untracked `docs/AgentBuilder/mvp/spikes/` folder. I read the code and its docs. I ran no tests and made no model calls, so every claim about behavior comes from reading the source, not from running it.
 > **Read** - Level 1 is for a product owner: what it is for, where it stands, what it costs. Level 2 is for a developer: how it works and how to change it.

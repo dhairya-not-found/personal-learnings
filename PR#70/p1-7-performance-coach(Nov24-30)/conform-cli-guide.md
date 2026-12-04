@@ -60,6 +60,18 @@ A pass saves no response body, because `bodies/` is only written for failing or 
 | Credentials or token error | Ask Scott or Isaac for the `Mcp:Idp:*` secrets. |
 | The `default` user has no useful data | Service Bureau for Tin: search companies with `LMSFull` and impersonate an admin. Or ask in `#ask-lms`. |
 
+## Existing vs local (always note this)
+
+| Item | Status |
+|---|---|
+| `coreHr-find_people` (views supervisors, hierarchy, search, roster) | Existing curated tool |
+| `learning-get_training_assignments`, `performanceManagement-get_journals` | Existing curated tools |
+| Ratings, ratingScales, upcomingReviews, journal templates and filters | No curated tool. Called through a temporary local tool, not committed |
+| `GET /coreHR/v3/.../assignments/{assignmentId}` (one assignment by id) | In the registry, no curated tool, not yet called |
+| Edits to test case `input` blocks (`domains/<domain>/*.json`) | Local only, do not commit |
+| `plainManager` identity (`aaaadvsup`) in `identities.json` | Local only, do not commit |
+| `ConformCommand.cs` changes | Local, uncommitted |
+
 ## Rules
 
 - Reads only, on test companies only.

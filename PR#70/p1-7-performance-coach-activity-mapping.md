@@ -31,7 +31,7 @@ Open decisions: SEC-1, SEC-5, Q-13 and Q-58.
 
 ### Question 4: what can block the runner
 
-- **Rights as the runner:** nothing was tried as a client credential. An earlier service client was refused (403, AL-200) for the managers list (`supervisors`) and for a per-course training read; the per-person training read was not tried that way.
+- **Rights as the runner:** nothing was tried as a client credential. The AL-200 service account got a 403 reading other employees' training assignments (it is not an LMS administrator). It could read `supervisors` per the repo's AL-200 note, though a Postman service client was refused for it in this spike (unresolved).
 - **No employee id in a client credential token:** every endpoint below puts the employee id in the path or body, so the agent has to supply it.
 - **Gateway:** it is a per-API client allowlist, so the agent's client must be on each API's list.
 
@@ -73,7 +73,7 @@ Open decisions: SEC-1, SEC-5, Q-13 and Q-58.
 |---|---|
 | Endpoint | `GET /learningManagementApi/v1/companies/{companyId}/employees/{employeeId}/assignments` (LearningManagementApi) |
 | Rights seen | The report's own manager or an admin. Another manager gets a 403 |
-| Can the runner call it? | **Not tried.** An earlier service client got a 403 for a per-course training read (AL-200), not for this per-person read |
+| Can the runner call it? | **Probably not today.** The AL-200 service account got a 403 reading other employees' training assignments (not an LMS administrator) |
 | What has to change | Give the run identity the right to read a report's training. Also: no "required" flag (API-40) and no completed date, so the output does not match the activity |
 
 ### 9. Get Employee List: **USED** (find the managers and their reports)
@@ -81,7 +81,7 @@ Open decisions: SEC-1, SEC-5, Q-13 and Q-58.
 | Question | Answer |
 |---|---|
 | Endpoints | `GET /coreHR/v1/peopleAssociations/companies/{companyId}/employeeSupervisors` and `.../employee` (direction down) (PeopleAssociationApi) |
-| Rights seen | Worked for all five test logins. Earlier, a service client in Postman was refused (403) for the managers list |
+| Rights seen | Worked for all five test logins. A Postman service client was refused (403) for the managers list, but the AL-200 note says the service account could read it (unresolved) |
 | Can the runner call it? | A curated tool exists (`find_people`). The manager's id must be passed as a parameter |
 | What has to change | Nothing for the read. A client credential has no employee id, so the agent supplies it |
 
